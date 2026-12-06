@@ -230,6 +230,25 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
 .pchip[data-cat="thief"] { border-left-color: var(--c-thief); }
 .pchip[data-cat="pirate"] { border-left-color: var(--c-pirate); }
 .pchip.sel { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.panel.keyp { max-width: 680px; padding: 22px; }
+.kp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.kp-head .ptitle { margin: 0; }
+.kp-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.kp-chip .kp-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.kp-chip.on { color: #2e9e6b; border-color: rgba(46,158,107,.4); }
+.kp-chip.on .kp-dot { background: #4fd39a; }
+.kp-intro { margin: 0 0 16px; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.kp-field { display: flex; gap: 8px; }
+.kp-field input { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; letter-spacing: .02em; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); }
+.kp-msg { min-height: 20px; margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.kp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.kp-tools { display: flex; gap: 4px; }
+.kp-tools[hidden] { display: none; }
+.kp-acts { display: flex; gap: 8px; margin-left: auto; }
+.panel.keyp button.kp-link { background: transparent !important; border-color: transparent !important; padding: 6px 8px; font-size: .85rem; color: var(--muted); }
+.panel.keyp button.kp-link:hover { color: var(--ink); text-decoration: underline; }
+.panel.keyp button.kp-danger:hover { color: #d6455a; }
+.kp-fine { margin: 12px 0 0; font-size: .78rem; color: var(--muted); opacity: .85; }
 .pfoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 .shotbox { margin: 10px 0 8px; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 12px; }
 .shotbox[hidden] { display: none; }
@@ -340,6 +359,7 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
 .rulelab { color: var(--muted); font-size: 13px; }
 .credit { text-align: center; color: var(--muted); font-size: 12.5px; padding: 0 0 26px; }
 .credit b { color: var(--accent); font-weight: 700; }
+.credit a.verbtn:visited { color: var(--muted); }
 .credit .verbtn { all: unset; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .credit .verbtn:hover, .credit .verbtn:focus-visible { color: var(--ink); }
 .panel.log { max-width: 640px; padding: 0; display: flex; flex-direction: column; }
@@ -485,7 +505,7 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
     </aside>
   </div>
 </div>
-<footer class="credit">Made by <b>YooA</b> &middot; <span id="verText"></span> &middot; <button type="button" id="btnChangelog" class="verbtn">Change log</button></footer>
+<footer class="credit">Made by <b>YooA</b> &middot; <span id="verText"></span> &middot; <button type="button" id="btnChangelog" class="verbtn">Change log</button> &middot; <a id="lnkGithub" class="verbtn" href="https://github.com/Noviinha/maplestory-expedition-roster" target="_blank" rel="noopener noreferrer">GitHub</a></footer>
 
 <script>
 (function () {
@@ -1435,7 +1455,7 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
       "Three parties of six plus a Reserve, with name, level, class and a check-in tick. Drag and drop to swap players.",
       "Party requirement chips and Auto-arrange, with editable Rules, named rule presets, and Lock for a player or a whole party.",
       "Player lookup on DreamMS: level, class, guild and emblem, animated avatar and a player card with rank, EXP, fame, DPM and more. Names are corrected to the right capitalisation.",
-      "Your own API key, saved in this browser only, with Change key and Remove key. Runs on Cloudflare, so nothing needs installing.",
+      "Your own API key, saved in this browser only, with Remove key. Runs on Cloudflare, so nothing needs installing.",
       "Paste roster (one player per line, or just spaces: yooa 260 hs) and Refresh all, using batch lookups to save your rate limit. Saving your API key refreshes the players already in the roster.",
       "Player notes in the player card, shown as a small red line under the name.",
       "Undo and Redo for every change (up to 50 steps), with Ctrl+Z and Ctrl+Y.",
@@ -2133,7 +2153,7 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
     '<li><b>History</b> lists past runs, and <b>Attendance</b> shows each player&rsquo;s runs, how many they came to and missed. Click a heading to sort.</li></ul>',
     '<h4>DreamMS lookup</h4>',
     '<ul><li>Press <b>API Key</b>, paste <b>your own</b> DreamMS API key and press <b>Save API key</b>. You only do this once on each browser.</li>',
-    '<li><b>Change key</b> clears the box so you can paste a new one. <b>Remove key</b> deletes it from this browser.</li>',
+    '<li>To use a different key, paste it over the old one and press <b>Save API key</b>. <b>Remove key</b> deletes it from this browser.</li>',
     '<li>The <b>Lookup</b> chip shows if lookup is ready.</li>',
     '<li>Lookup runs a moment after you stop typing a name. Press <b>Enter</b> to look up straight away.</li>',
     '<li>Names are corrected to DreamMS capitalisation after a lookup (<code>yooa</code> becomes <code>YooA</code>).</li>',
@@ -2144,11 +2164,11 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
     '<li>When you look up a player, your key and the character name are sent over HTTPS to this site&rsquo;s Cloudflare Worker, which passes them to DreamMS and returns the result. Nothing is kept.</li>',
     '<li>Rosters, notes, run history and settings are saved only in this browser on this device. They are not uploaded anywhere.</li>',
     '<li>To move a roster to another device or browser, use <b>Download</b> and <b>Restore</b> in the <b>&hellip;</b> menu, or Export roster.</li>',
-    '<li>Never post your API key in Discord or send it to anyone. Anyone with it can use your DreamMS rate limit. If it leaks, make a new one on DreamMS and use <b>Change key</b>.</li>',
+    '<li>Never post your API key in Discord or send it to anyone. Anyone with it can use your DreamMS rate limit. If it leaks, make a new one on DreamMS and save it in <b>API Key</b>.</li>',
     '<li>On a shared computer, press <b>Remove key</b> when you finish. Clearing your browser data also removes your key and rosters, so download a backup first.</li></ul>',
     '<h4>Troubleshooting</h4>',
     '<ul><li><b>Lookup: add API key:</b> press <b>API Key</b> and save your key.</li>',
-    '<li><b>Key rejected:</b> press <b>API Key</b>, choose <b>Change key</b> and paste it again.</li>',
+    '<li><b>Key rejected:</b> press <b>API Key</b>, paste it again and press <b>Save API key</b>.</li>',
     '<li><b>Rate limit:</b> wait a minute and try again.</li>',
     '<li><b>Stats missing:</b> retype the name, or press <b>Refresh all</b>.</li>',
     '<li><b>Lookup not available:</b> check your connection and refresh the page.</li></ul>',
@@ -2438,87 +2458,58 @@ textarea { width: 100%; min-height: 150px; font: 12.5px/1.45 ui-monospace, Menlo
   dreamOverlay.addEventListener('click', function (e) { if (e.target === dreamOverlay) closeDreamLookup(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dreamOverlay.hidden) closeDreamLookup(); });
   function openDreamLookup() {
-    dreamPanel.innerHTML = '';
-    dreamPanel.appendChild(el('div', 'ptitle', 'DreamMS API Key'));
-    dreamPanel.appendChild(el('p', 'note', bridgeHosted ? 'Enter your own DreamMS API key once. It is saved in this browser only and sent with each lookup.' : 'Enter your API key once. The local Python bridge will use it to look up character levels and classes as you type.'));
-    var keyLabel = el('label', null, 'API key');
-    keyLabel.style.display = 'block'; keyLabel.style.fontWeight = '650'; keyLabel.style.marginBottom = '6px';
-    var key = document.createElement('input'); key.type = 'password'; key.autocomplete = 'off';
-    key.placeholder = 'Paste your DreamMS API key'; key.setAttribute('aria-label', 'DreamMS API key');
-    key.style.width = '100%'; key.style.padding = '10px';
-    key.style.borderRadius = '8px'; key.style.border = '1px solid var(--line)';
-    key.style.background = 'var(--surface-2)'; key.style.color = 'var(--ink)';
-    var keyRow = document.createElement('div');
-    keyRow.style.display = 'flex'; keyRow.style.gap = '8px'; keyRow.style.alignItems = 'stretch';
-    keyRow.appendChild(key);
-    var revealKey = el('button', null, 'Show'); revealKey.type = 'button';
-    revealKey.setAttribute('aria-label', 'Show API key'); revealKey.setAttribute('aria-pressed', 'false');
-    revealKey.addEventListener('click', function () {
-      var revealing = key.type === 'password';
-      key.type = revealing ? 'text' : 'password';
-      revealKey.textContent = revealing ? 'Hide' : 'Show';
-      revealKey.setAttribute('aria-label', revealing ? 'Hide API key' : 'Show API key');
-      revealKey.setAttribute('aria-pressed', revealing ? 'true' : 'false');
+    dreamPanel.innerHTML = ''; dreamPanel.className = 'panel keyp';
+    var head = el('div', 'kp-head');
+    head.appendChild(el('div', 'ptitle', 'DreamMS API key'));
+    var chip = el('span', 'kp-chip'); chip.setAttribute('role', 'status');
+    head.appendChild(chip); dreamPanel.appendChild(head);
+    dreamPanel.appendChild(el('p', 'kp-intro', 'Paste your own DreamMS API key to turn on player lookup. It stays in this browser and is only sent with each lookup.'));
+    var field = el('div', 'kp-field');
+    var key = document.createElement('input'); key.type = 'password'; key.autocomplete = 'off'; key.spellcheck = false;
+    key.placeholder = 'Paste your API key'; key.setAttribute('aria-label', 'DreamMS API key');
+    var reveal = el('button', null, 'Show'); reveal.type = 'button'; reveal.setAttribute('aria-pressed', 'false');
+    reveal.addEventListener('click', function () {
+      var on = key.type === 'password'; key.type = on ? 'text' : 'password';
+      reveal.textContent = on ? 'Hide' : 'Show'; reveal.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    keyRow.appendChild(revealKey);
-    dreamPanel.appendChild(keyLabel); dreamPanel.appendChild(keyRow);
-    dreamPanel.appendChild(el('p', 'note', 'Your key is saved in this browser only. It is never stored on the server or in the page. Remove key deletes it from this browser.'));
-    var status = el('p', 'note', dreamApiKey ? 'An API key is saved.' : 'No API key has been set.');
-    status.setAttribute('role', 'status'); dreamPanel.appendChild(status);
-    var foot = el('div', 'pfoot'), saveKey = el('button', 'primary', 'Save API key');
-    var clearKey = el('button', null, 'Remove key'), changeKey = el('button', null, 'Change key'), cancel = el('button', null, 'Close');
-    saveKey.type = clearKey.type = changeKey.type = cancel.type = 'button';
-    changeKey.addEventListener('click', function () { key.value = ''; key.type = 'text'; revealKey.textContent = 'Hide'; key.focus(); status.textContent = 'Paste your new key above and press Save API key.'; });
-    saveKey.addEventListener('click', async function () {
-      var enteredKey = key.value.trim();
-      if (!enteredKey) { status.textContent = 'Enter your DreamMS API key first.'; return; }
-      if (bridgeHosted) {
-        try { localStorage.setItem(HOSTED_KEY, enteredKey); } catch (e) { status.textContent = 'This browser would not save the key.'; return; }
-        key.value = ''; closeDreamLookup();
-        refreshDreamBridgeStatus().then(function () {
-          if (!dreamApiKey || refreshBusy) return;
-          var todo = uniqueNamed(all());
-          if (!todo.length) return;
-          pushUndo(JSON.stringify(state), "Refresh all");
-          runLookups(todo);
-        });
-        return;
-      }
-      saveKey.disabled = true; status.textContent = 'Saving API key...';
-      try {
-        var response = await fetch('/api/key', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: enteredKey }) });
-        var result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || 'Could not save API key.');
-        dreamApiKey = 'configured'; status.textContent = 'API key saved. Automatic character lookup is ready.';
-        key.value = ''; closeDreamLookup();
-      } catch (error) {
-        var offline = (location.protocol === 'file:')
-          ? 'This page was opened as a file, so it cannot look players up. Open the website address instead.'
-          : 'Could not reach the lookup service. Check your connection and refresh the page.';
-        status.textContent = (error instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(error.message || '') || /^Unexpected token|JSON/i.test(error.message || '')) ? offline : (error.message || offline);
-      }
-      finally { saveKey.disabled = false; }
+    field.appendChild(key); field.appendChild(reveal); dreamPanel.appendChild(field);
+    var msg = el('p', 'kp-msg'); msg.setAttribute('aria-live', 'polite'); dreamPanel.appendChild(msg);
+    var foot = el('div', 'kp-foot'), tools = el('div', 'kp-tools'), acts = el('div', 'kp-acts');
+    var clearKey = el('button', 'kp-link kp-danger', 'Remove key');
+    var cancel = el('button', null, 'Close'), saveKey = el('button', 'primary', 'Save API key');
+    clearKey.type = cancel.type = saveKey.type = 'button';
+    tools.appendChild(clearKey);
+    acts.appendChild(cancel); acts.appendChild(saveKey);
+    foot.appendChild(tools); foot.appendChild(acts); dreamPanel.appendChild(foot);
+    dreamPanel.appendChild(el('p', 'kp-fine', 'Never share your key. On a shared computer, press Remove key when you finish.'));
+    function paintState() {
+      var has = !!hostedKey();
+      chip.className = 'kp-chip ' + (has ? 'on' : 'off');
+      chip.textContent = ''; chip.appendChild(el('i', 'kp-dot')); chip.appendChild(document.createTextNode(has ? 'Key saved' : 'No key saved'));
+      tools.hidden = !has;
+    }
+    clearKey.addEventListener('click', function () {
+      try { localStorage.removeItem(HOSTED_KEY); } catch (e) {}
+      dreamApiKey = ''; key.value = ''; msg.textContent = 'Key removed from this browser.'; paintState(); refreshDreamBridgeStatus();
     });
-    clearKey.addEventListener('click', async function () {
-      if (bridgeHosted) {
-        try { localStorage.removeItem(HOSTED_KEY); } catch (e) {}
-        dreamApiKey = ''; key.value = ''; status.textContent = 'API key removed from this browser.'; refreshDreamBridgeStatus(); return;
-      }
-      try {
-        var response = await fetch('/api/key', { method: 'DELETE' });
-        var result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || 'Could not clear API key.');
-        dreamApiKey = ''; key.value = ''; status.textContent = 'API key removed.';
-      } catch (error) { status.textContent = error.message || 'Could not reach the lookup service.'; }
-    });
+    function save() {
+      var entered = key.value.trim();
+      if (!entered) { msg.textContent = 'Paste your DreamMS API key first.'; key.focus(); return; }
+      try { localStorage.setItem(HOSTED_KEY, entered); } catch (e) { msg.textContent = 'This browser would not save the key.'; return; }
+      key.value = ''; closeDreamLookup();
+      refreshDreamBridgeStatus().then(function () {
+        if (!dreamApiKey || refreshBusy) return;
+        var todo = uniqueNamed(all());
+        if (!todo.length) return;
+        pushUndo(JSON.stringify(state), "Refresh all");
+        runLookups(todo);
+      });
+    }
+    saveKey.addEventListener('click', save);
+    key.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); save(); } });
     cancel.addEventListener('click', closeDreamLookup);
-    foot.appendChild(saveKey); foot.appendChild(changeKey); foot.appendChild(clearKey); foot.appendChild(cancel); dreamPanel.appendChild(foot);
+    key.value = hostedKey(); paintState();
     dreamOverlay.hidden = false; key.focus();
-    if (bridgeHosted) key.value = hostedKey();
-    else fetch('/api/key', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (b) {
-      if (b && b.ok && b.key && !key.value) { key.value = b.key; }
-    }).catch(function () {});
-    refreshDreamBridgeStatus().then(function () { if (bridgeHosted) { status.textContent = dreamApiKey ? 'Your API key is saved in this browser. Press Show to see it.' : 'No API key saved in this browser yet.'; return; } status.textContent = dreamApiKey ? 'The Python bridge has an API key configured. It is filled in above; press Show to see it.' : 'No API key has been set on the Python bridge.'; });
   }
   $('btnApiKey').addEventListener('click', openDreamLookup);
 
