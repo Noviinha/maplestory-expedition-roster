@@ -4,6 +4,10 @@ A single-page tool for planning MapleStory expeditions on DreamMS: three parties
 
 Made by YooA. Not affiliated with DreamMS.
 
+**Use it now: https://mapleroster.yooa.workers.dev**
+
+Open the link, press **API Key**, save your own DreamMS API key, and start planning. Nothing to install.
+
 ## Features
 
 - Three parties plus a Reserve, drag and drop to swap players
